@@ -8,11 +8,11 @@ BubbleGrow is designed to be as simple as possible to build from source. This in
 
 ## Step 1: Setup the build environment
 
-The build environment is the platform and tools you will be using to build the BubbleGrow project. While there are many ways to setup a build environment, this guide will provide a specific way of accomplishing this. The follow tools are needed,
+The build environment is the platform and tools you will be using to build the BubbleGrow project. While there are many ways to setup a build environment, this guide will provide a specific way of accomplishing this. The following tools are needed,
 
+* GCC (Compiler)
 * Make for Windows
 * CMake
-* GCC (Compiler)
 
 
 ### Compiler
@@ -22,14 +22,14 @@ We'll start with the compiler. Depending on whether you are running 32-bit or 64
 * [32-bit Windows GCC](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/4.9.2/threads-posix/dwarf/i686-4.9.2-release-posix-dwarf-rt_v4-rev2.7z/download)
 * [64-bit Windows GCC](http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.9.2/threads-posix/seh/x86_64-4.9.2-release-posix-seh-rt_v4-rev2.7z/download)
 
-After downloading, extract the folder to your C:/ drive. You should now see a folder named C:/mingw64, which contains your compiler. Next we need to add Make.exe to the compiler folder.
+After downloading, extract the folder to your C:/ drive. You should now see a folder named C:/mingw64, which contains your compiler. Next we need to add make.exe to the compiler folder.
 
 
 ### Make for Windows
 
 Navigate to the C:\mingw64\bin folder. This folder contains all the compiler programs and libraries needed to compile your project. What it is missing, however, is the make.exe program. Download the following files, navigate to the /bin/ directory inside the the zip file, and extract make.exe, libiconv2.dll, and libintl3.dll to C:\mingw64\bin.
 
-* [Make.exe](http://gnuwin32.sourceforge.net/downlinks/make-bin-zip.php)
+* [make.exe](http://gnuwin32.sourceforge.net/downlinks/make-bin-zip.php)
 * [libiconv2.dll, and libintl3.dll (make dependencies)](http://gnuwin32.sourceforge.net/downlinks/make-dep-zip.php)
 
 Now that you now have both the compiler and Make, you need to add them to Window's PATH variable. The PATH variable tells Window's where all programs are located, which is why we want to add the compiler and Make to it. To modify Window's PATH variable, right click on "My Computer" (or "This PC" in the file explorer window), and click "Properties". From there, click "Advanced system settings", then click the "Advanced" tab, then the "Environment Variables..." button, then under System variables, find "Path", click it, click "Edit...", and finally add ";C:\mingw64\bin" to the end. Click OK to exit out (don't click cancel).
