@@ -1,6 +1,6 @@
 ## Building the project
 
-BubbleGrow is designed to be as simple as possible to build from source. This includes limited library dependencies (only SFML) and limited tool requirements (only CMake, Make, and GCC/Clang). Below are the guides for your specific platform (BubbleGrow supports cross-platform compilation by using SFML, and the standard library, and no compiler or platform specific code).
+BubbleGrow is designed to be as simple as possible to build from source. This includes limited library dependencies (only SFML) and limited tool requirements (only CMake, Make, and GCC). Below are the guides for your specific platform (BubbleGrow supports cross-platform compilation by using SFML, and the standard library, and no compiler or platform specific code).
 
 
 ## Building on Windows
