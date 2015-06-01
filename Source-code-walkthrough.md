@@ -36,9 +36,16 @@ The "Player" class manages the state and actions of each player, including the c
 * **resources:** The number of resources the Player has.
 
 #### Important methods
-
-
-
+* **ProcessPlayerRequests(duration):** Executes all requests made for the player.
+* **PlayerMoveRequest(destination, speed):** Creates a request (in the requests_array) to have the player move toward the desired location.
+* **PlayerPurchaseRequest(purchase_amount, purchase_type):** Creates a request to attempt to purchase a Unit of the specified type.
+* **Update(duration):** Calls the update function for each Unit the player controls.
+* **ProcessRequests(duration):** Calls the process request function for each Unit the player controls, then executes the player's own requests.
+* **MakeDecisions(duration):** Calls the Unit's AI to make a decision (request) for every Unit the player owns, then for computer controlled players calls its own AI to make a decision.
+* **RemoveExpiredUnits():** Removes dead units from the player's ownership.
+* **CreateUnits(amount, type):** Creates a unit of the specified type for the Player.
+* **RandomWanderLocation():** Provides a random location somewhere on the world map.
+* **PurchaseUnits(amount, purchase_type):** Attempts to purchase the units (will only purchase what the player can afford).
 
 
 ### Unit.hpp
