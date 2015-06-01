@@ -1,10 +1,10 @@
-## Understanding the source code
+# Understanding the source code
 
 BubbleGrow is designed to be "easier" to understand and is filled with comments to help navigate each section. The basic breakdown of the game is into two sections: the "game state", which holds all information regarding the game and processes the game; and the "GUI" section, which handles everything the player sees, hears, and inputs into the game from his keyboard and mouse.
 
 This walk through is divided by the two sections and covers the source code by the main classes in the source code.
 
-## Game State
+# Game State
 
 The game state handles the game's logic and units, and can run completely on its own (it has no knowledge of the graphics, audio, and input). The game state is divided into 3 major classes: the World, the Players that belong to that World, and the Units that belong to each Player.
 
@@ -62,7 +62,7 @@ The "Unit" class holds the state and methods for every Bubble Unit in the game. 
 * **MakeDecision(request):** Calls the AI to make a decision and create a request for it.
 * **ProcessRequest(request, duration):** Processes a request for the Unit, such as attacking or walking.
 
-## Graphics, Audio, and Input
+# Graphics, Audio, and Input
 
 This section covers everything involving what is seen, heard, and input on the game screen. This section of code, unlike the Game State, is dependent on SFML.
 
