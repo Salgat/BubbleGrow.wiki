@@ -50,7 +50,15 @@ The "Player" class manages the state and actions of each player, including the c
 
 ### Unit.hpp
 
-Important variables
+#### Important variables
 * **events:** Events are actions recorded by the Player, such as an attack, a death, or gathering resources. This is used by the 
+
+#### Important methods
+* **WalkTo(destination, duration, update_action):** Processes a walk to action for the given duration.
+* **Attack(target, target_owner, duration):** Processes an attack action for the given duration.
+* **Gather(target, target_owner, duration):** Processes a gather action for the given duration.
+* **Update(duration):** Updates the Unit (including any pending damage to apply).
+* **MakeDecision(request):** Calls the AI to make a decision and create a request for it.
+* **ProcessRequest(request, duration):** Processes a request for the Unit, such as attacking or walking.
 
 ## Graphics, Audio, and Input
