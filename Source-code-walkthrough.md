@@ -51,7 +51,7 @@ The "Player" class manages the state and actions of each player, including the c
 ### Unit.hpp
 
 #### Important variables
-* **events:** Events are actions recorded by the Player, such as an attack, a death, or gathering resources. This is used by the 
+* **events:** Events are actions recorded by the Player, such as an attack, a death, or gathering resources. This is used by the sound manager to know what sounds to play.
 
 #### Important methods
 * **WalkTo(destination, duration, update_action):** Processes a walk to action for the given duration.
@@ -62,3 +62,19 @@ The "Player" class manages the state and actions of each player, including the c
 * **ProcessRequest(request, duration):** Processes a request for the Unit, such as attacking or walking.
 
 ## Graphics, Audio, and Input
+
+### Renderer.hpp
+
+#### Important variables
+* **events:** Used by the sound manager to know which sounds to play, such as clicking a menu entry or starting a new game.
+* **window:** This is the reference to SFML's RenderWindow, which is used to display everything on the screen.
+* **menu_text_entries:** This holds all existing menu entries that are displayed, and is used to track if the mouse clicks one of them.
+* **current_menu:** Tells the renderer which menu stage it is currently at.
+
+#### Important methods
+* **RenderGame(duration):** Based on whether at the main menu or in a game, renders either.
+* **RenderUnits():** Renders all players and their units.
+* **RenderPlayer(player_to_render, main_player_position):** Renders all units owned by a player.
+* **RenderInterface(duration):** Renders the interface, including text, logo, and directional arrows.
+* **RenderDirectionArrows():** Renders arrows at the edge of the screen that point toward other players.
+* **RenderMenu():** Renders either the in-game menu or the main menu.
