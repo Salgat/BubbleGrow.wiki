@@ -47,8 +47,9 @@ The "Player" class manages the state and actions of each player, including the c
 * **RandomWanderLocation():** Provides a random location somewhere on the world map.
 * **PurchaseUnits(amount, purchase_type):** Attempts to purchase the units (will only purchase what the player can afford).
 
-
 ### Unit.hpp
+
+The "Unit" class holds the state and methods for every Bubble Unit in the game. Each Unit is capable of making AI decisions and executing those decisions and are managed by a Player class.
 
 #### Important variables
 * **events:** Events are actions recorded by the Player, such as an attack, a death, or gathering resources. This is used by the sound manager to know what sounds to play.
@@ -63,7 +64,11 @@ The "Player" class manages the state and actions of each player, including the c
 
 ## Graphics, Audio, and Input
 
+This section covers everything involving what is seen, heard, and input on the game screen. This section of code, unlike the Game State, is dependent on SFML.
+
 ### Renderer.hpp
+
+The "Renderer" handles the display of everything on the screen. Uses a combination of batch drawing and SFML supported classes like "sf::Sprite" and "sf::Text" for most of the displayed graphics.
 
 #### Important variables
 * **events:** Used by the sound manager to know which sounds to play, such as clicking a menu entry or starting a new game.
@@ -78,3 +83,33 @@ The "Player" class manages the state and actions of each player, including the c
 * **RenderInterface(duration):** Renders the interface, including text, logo, and directional arrows.
 * **RenderDirectionArrows():** Renders arrows at the edge of the screen that point toward other players.
 * **RenderMenu():** Renders either the in-game menu or the main menu.
+
+### InputHandler.hpp
+
+The "InputHandler" class is a helper class to the Renderer and is tightly coupled to the Renderer. It handles processing all input from the user.
+
+#### Important variables
+* **renderer:** The InputHandler class is a "friend" of the Renderer and, using this reference, the InputHandler class has access to all the private members of the renderer.
+
+#### Important methods
+* **QuickMatchGame(num_players = 16):** Initializes a new game by creating a new world and new players in that world. One of the players are assigned to the user.
+* **PollEvents():** SFML adds to all input events to a stack that is processed by the InputHandler. This allows the InputHandler to know all input events that occurred the previous frame.
+* **ProcessInputs():** This function handles all non-event related inputs, such as the current mouse position, to determine if any other input handling is needed.
+* **GamePollEvents(event):** This is called by "PollEvents()" if the current mode is in game.
+* **MenuPollEvents(event):** This is called by "PollEvents()" if the current mode is at the main menu.
+
+### SoundManager.hpp
+
+The "SoundManager" class goes through all events that have occurred and plays the corresponding sounds, whether that be an attack, gather, death, mouse click on a menu, etc. Additionally, handles which song is playing.
+
+#### Important variables
+* **sound_files:** A map of all sound files loaded in the game.
+* **sounds:** A vector of 255 "channels" from which sounds can be played on. This is due to SFML only supporting up to 255 simultaneous sounds.
+* **sound_availability:** Keeps track of which sound channels are currently available for new sounds to play on.
+* **master_volume:** Scales the volume of all sounds.
+
+#### Important methods
+* **PlaySound(id, screen_position):** Plays a sound at the given screen position (which, using stereo sound, changes where you hear the sound directionally and volume-wise).
+* **PlaySound(event):** Plays a sound depending on which event occurred, such as an attack or death.
+* **PlayEventSounds(events):** Goes through all pending events and plays their corresponding sounds.
+* **ProcessPendingEvents():** Goes through all events in both the game World and Renderer to determine what needs to be played.
