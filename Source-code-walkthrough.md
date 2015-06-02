@@ -52,7 +52,7 @@ The "Player" class manages the state and actions of each player, including the c
 The "Unit" class holds the state and methods for every Bubble Unit in the game. Each Unit is capable of making AI decisions and executing those decisions and are managed by a Player class.
 
 #### Important variables
-* **events:** Events are actions recorded by the Player, such as an attack, a death, or gathering resources. This is used by the sound manager to know what sounds to play.
+* **events:** Events are actions recorded by the Unit, such as an attack, a death, or gathering resources. This is used by the sound manager to know what sounds to play.
 
 #### Important methods
 * **WalkTo(destination, duration, update_action):** Processes a walk to action for the given duration.
