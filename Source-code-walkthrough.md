@@ -1,6 +1,6 @@
 # Understanding the source code
 
-BubbleGrow is designed to be "easier" to understand and is filled with comments to help navigate each section. The basic breakdown of the game is into two sections: the "game state", which holds all information regarding the game and processes the game; and the "GUI" section, which handles everything the player sees, hears, and inputs into the game from his keyboard and mouse.
+BubbleGrow is designed to be "easier" to understand and is filled with comments to help navigate each section. The basic breakdown of the game is into two sections: the "game state", which holds all information regarding the game and processes the game; and the "Graphics" section, which handles everything the player sees, hears, and inputs into the game from his keyboard and mouse.
 
 This walk through is divided by the two sections and covers the source code by the main classes in the source code.
 
