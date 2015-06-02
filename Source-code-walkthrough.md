@@ -93,7 +93,7 @@ The "InputHandler" class is a helper class to the Renderer and is tightly couple
 
 #### Important methods
 * **QuickMatchGame(num_players = 16):** Initializes a new game by creating a new world and new players in that world. One of the players are assigned to the user.
-* **PollEvents():** SFML adds to all input events to a stack that is processed by the InputHandler. This allows the InputHandler to know all input events that occurred the previous frame.
+* **PollEvents():** SFML adds all input events (such as a keyboard or mouse click) to a stack that is processed by the InputHandler. This allows the InputHandler to know all input events that occurred the previous frame.
 * **ProcessInputs():** This function handles all non-event related inputs, such as the current mouse position, to determine if any other input handling is needed.
 * **GamePollEvents(event):** This is called by "PollEvents()" if the current mode is in game.
 * **MenuPollEvents(event):** This is called by "PollEvents()" if the current mode is at the main menu.
